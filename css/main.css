@@ -87,11 +87,10 @@ button:disabled { cursor: default; opacity: .55; }
   overflow: auto;
 }
 .stage-content { text-align: center; padding: 5rem 1rem 2rem; }
-.map-stage[data-stage="start"] { position: relative; }
-.map-stage[data-stage="start"] .stage-content {
-  position: absolute;
-  inset: auto 0 12%;
-  padding-block: 0;
+.map-stage[data-stage="start"]:has(.stage-paths:not([hidden])) {
+  position: relative;
+  background-size: 100% 100%;
+  overflow: clip;
 }
 #board-title { font-family: Georgia, serif; }
 .stage-paths {
@@ -128,6 +127,26 @@ button:disabled { cursor: default; opacity: .55; }
 .sign-left { padding-inline: calc(1rem + 18px) 1rem; }
 .sign-left img { transform: scaleX(-1); }
 .sign:hover, .sign:focus-visible { transform: translateY(-2px); }
+
+.map-stage[data-stage="start"] .sign {
+  position: absolute;
+  width: clamp(130px, 14vw, 230px);
+  min-width: 44px;
+  transform: rotate(var(--sign-angle));
+}
+.map-stage[data-stage="start"] .sign[data-route="machine"] {
+  top: 33%;
+  left: 38%;
+  --sign-angle: -15deg;
+}
+.map-stage[data-stage="start"] .sign[data-route="hobby"] {
+  top: 46%;
+  left: 49%;
+  --sign-angle: 16deg;
+}
+.map-stage[data-stage="start"] .sign:is(:hover, :focus-visible) {
+  transform: rotate(var(--sign-angle)) scale(1.06);
+}
 
 .notice-board {
   position: fixed;
