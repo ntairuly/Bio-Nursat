@@ -1,0 +1,141 @@
+{
+  "ui": {
+    "title": "Interactive RPG-Map Personal Bio Website",
+    "navigation": "Map controls",
+    "paths": "Available paths",
+    "back": "Back",
+    "home": "Home",
+    "contact": "Contact & Privacy",
+    "close": "Back to map",
+    "language": "Language: English",
+    "languageNote": "English is the only language available in this milestone.",
+    "english": "English",
+    "englishShort": "EN"
+  },
+  "routes": {
+    "start": {
+      "title": "Starting Fork"
+    },
+    "hobby": {
+      "label": "Hobby",
+      "title": "Hobby Crossroads"
+    },
+    "machine": {
+      "title": "Programmer",
+      "sections": [
+        {
+          "heading": "Education",
+          "items": [
+            "KBTU (Kazakh-British Technical University)",
+            "3rd Year, 6B06102 Computer Systems and Software (CSS)",
+            "Previous high school: Gymnasium No. 79"
+          ]
+        },
+        {
+          "heading": "Completed courses",
+          "items": [
+            "Object-Oriented Programming and Design",
+            "Web Development",
+            "Operating Systems and System Programming",
+            "Algorithms and Data Structures"
+          ]
+        },
+        {
+          "heading": "Tech stack",
+          "text": "C, C++, Python, Java, HTML, CSS, Markdown, Vibe Coding, AI-Assisted Development"
+        },
+        {
+          "heading": "Projects",
+          "items": [
+            {
+              "label": "FormatLab",
+              "href": "https://github.com/ntairuly/FormatLab",
+              "text": "A web application built for writers and screenwriters to structure story plots, manage character profiles with reference photos, track multi-book progress on interactive maps, and annotate chapters. (Vibe-coded web app)"
+            },
+            {
+              "label": "Lost-and-Found",
+              "href": "https://github.com/r415uk3/lost-and-found",
+              "text": "A collaborative, AI-assisted university web application that allows students to post lost items, submit ownership claims, and securely return misplaced belongings. (Web app)"
+            },
+            {
+              "label": "University System",
+              "href": "https://github.com/ntairuly/OOP-project",
+              "text": "A console-based Java university management system built without AI assistance, supporting user authentication, student rankings, point tracking, and attestation workflows. (Console application)"
+            },
+            {
+              "label": "ChurnGuard",
+              "href": "https://github.com/ntairuly/FinalProject_by_59ChurnGuard",
+              "text": "A machine learning project that analyzes customer datasets and predicts customer churn using Logistic Regression, Decision Trees, KNN, and related classification models. (ML analysis)"
+            }
+          ]
+        },
+        {
+          "heading": "Career plans",
+          "text": "Gain practical engineering experience across multiple domains to build a versatile skillset, focusing next semester on Machine Learning Engineering (Data Engineering, Cloud ML, and MLOps), with the long-term goal of pursuing graduate studies at a C9 League university in China (such as Shanghai Jiao Tong University)."
+        }
+      ]
+    },
+    "tavern": {
+      "title": "Games",
+      "sections": [
+        {
+          "heading": "Favorite games and genres",
+          "text": "Total War: Warhammer III, Civilization VI, Minecraft (Fantasy & Grand Strategy)"
+        },
+        {
+          "heading": "Gaming achievements",
+          "text": "Over 2,000 hours logged across various video games, including 1,500+ hours in strategy titles."
+        }
+      ]
+    },
+    "tower": {
+      "title": "Books",
+      "sections": [
+        {
+          "heading": "Favorite books",
+          "items": [
+            "The Hobbit, or There and Back Again by J.R.R. Tolkien — An engaging adventure following a journey across Middle-earth to destroy the One Ring.",
+            "Gotrek & Felix by William King — A dark fantasy series chronicling the travels and battles of a human poet and a dwarf Slayer across the Warhammer Fantasy world."
+          ]
+        },
+        {
+          "heading": "Currently reading",
+          "text": "The Skeleton Soldier Failed to Defend the Dungeon by Sosori — A dark fantasy story about a skeleton trapped in an infinite time loop, repeatedly dying and growing stronger to protect his master and eventually everyone around him."
+        }
+      ]
+    },
+    "pond": {
+      "title": "Swimming",
+      "sections": [
+        {
+          "heading": "Swimming experience",
+          "text": "3 years of swimming experience across all four competitive strokes—front crawl, backstroke, breaststroke, and butterfly (split benchmarks: 40 / 60 / 50 / 60). Still enjoys swimming, though current university studies leave less time for regular training than in previous years."
+        }
+      ]
+    },
+    "arena": {
+      "title": "Boxing",
+      "sections": [
+        {
+          "heading": "Boxing experience",
+          "text": "5 years of boxing training with an out-boxer fighting style. Currently taking a break from active training while retaining solid fundamentals; practiced strictly for self-defense and personal discipline rather than competitive tournaments."
+        }
+      ]
+    }
+  },
+  "contact": {
+    "name": "Tairuly Nursat",
+    "initials": "TN",
+    "links": [
+      { "label": "GitHub: ntairuly", "href": "https://github.com/ntairuly" },
+      { "label": "Email: ntairuly@gmail.com", "href": "mailto:ntairuly@gmail.com" },
+      { "label": "Instagram: @nursattairuly", "href": "https://www.instagram.com/nursattairuly/" }
+    ],
+    "sections": [
+      {
+        "heading": "Privacy Statement",
+        "text": "This site does not set cookies, collect personal data, store telemetry, or track visitors."
+      }
+    ]
+  }
+}

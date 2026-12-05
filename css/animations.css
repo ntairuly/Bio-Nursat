@@ -1,0 +1,135 @@
+.startup-clouds,
+.route-transition {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.startup-clouds {
+  z-index: 3;
+  pointer-events: none;
+}
+
+.startup-cloud {
+  position: absolute;
+  inset-block: 0;
+  width: 52%;
+  background-image:
+    var(--cloud-art),
+    radial-gradient(ellipse at 28% 35%, #fff 0%, transparent 56%),
+    radial-gradient(ellipse at 68% 65%, #fff 0%, transparent 64%);
+  background-color: #d9e5ed;
+  background-position: center;
+  background-size: cover;
+  animation: part-cloud 1.4s ease-in-out both;
+}
+
+.startup-cloud-left {
+  left: 0;
+  --cloud-art: url("../assets/map/cloud-left.png");
+  --cloud-exit: -110%;
+}
+
+.startup-cloud-right {
+  right: 0;
+  --cloud-art: url("../assets/map/cloud-right.png");
+  --cloud-exit: 110%;
+}
+
+@keyframes part-cloud {
+  to {
+    transform: translateX(var(--cloud-exit));
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.route-transition {
+  --route-duration: 1.5s;
+  z-index: 4;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  background: radial-gradient(ellipse at center, #3d4c3a, #20281f 75%);
+  animation: cover-map var(--route-duration) linear both;
+}
+
+.runner-pack {
+  display: grid;
+  place-items: center;
+  width: min(15rem, 55vw);
+  animation: cross-map var(--route-duration) linear both;
+}
+
+.runner-pack img {
+  display: block;
+  width: 100%;
+  max-height: 35vh;
+  object-fit: contain;
+}
+
+.runner-pack img:not([hidden]) + .runner-fallback { display: none; }
+
+.runner-fallback {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding-left: 1.25rem;
+  color: #f5cf85;
+}
+
+.runner-fallback::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  width: 3.5rem;
+  height: .8rem;
+  background: repeating-linear-gradient(transparent 0 2px, currentColor 2px 3px, transparent 3px 5px);
+  mask-image: linear-gradient(to right, transparent, #000);
+}
+
+.runner-fallback span {
+  position: relative;
+  width: 1.85rem;
+  height: 2.5rem;
+}
+
+.runner-fallback span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 55%;
+  width: .55rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.runner-fallback span::after {
+  content: "";
+  position: absolute;
+  inset: .63rem 0 0;
+  background: currentColor;
+  clip-path: polygon(56% 0, 68% 4%, 78% 26%, 100% 15%, 100% 29%, 73% 45%, 63% 34%, 53% 55%,
+    82% 66%, 75% 100%, 62% 100%, 65% 76%, 43% 65%, 27% 83%, 0 86%, 0 73%, 20% 69%, 44% 28%,
+    27% 35%, 18% 52%, 8% 46%, 20% 23%);
+}
+
+.runner-fallback span:nth-child(2) { transform: translateY(-.25rem); }
+.runner-fallback span:nth-child(3) { transform: translateY(.15rem); }
+
+@keyframes cover-map {
+  0% { opacity: 0; }
+  12%, 100% { opacity: 1; }
+}
+
+@keyframes cross-map {
+  from { transform: translateX(-125%); }
+  to { transform: translateX(100vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup-clouds,
+  .route-transition { display: none; }
+}
