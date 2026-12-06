@@ -17,7 +17,6 @@
     "kazakh": "Қазақша",
     "russian": "Русский",
     "english": "English",
-    "englishShort": "EN",
     "openBoard": "Open the board: {name}",
     "icons": {
       "back": "Curved back arrow",
@@ -185,7 +184,6 @@
   },
   "contact": {
     "portraitAlt": "Portrait of Tairuly Nursat",
-    "name": "Tairuly Nursat",
     "initials": "TN",
     "links": [
       {
@@ -209,7 +207,6 @@
     ]
   },
   "loader": {
-    "title": "The Chronicles of Tairuly Nursat",
     "progress": "Map loading progress",
     "status": [
       "Waking the forest…",

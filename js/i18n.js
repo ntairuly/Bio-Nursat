@@ -13,7 +13,7 @@ export function translator(locale) {
     const lookup = code => key.split('.').reduce((node, part) => node?.[part], dictionaries.get(code));
     const value = lookup(locale);
     if (value != null) return value;
-    if (!warned.has(locale + key)) {
+    if (dictionaries.has(locale) && !warned.has(locale + key)) {
       console.warn('Missing translation:', locale, key);
       warned.add(locale + key);
     }

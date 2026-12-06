@@ -17,7 +17,6 @@
     "kazakh": "Қазақша",
     "russian": "Русский",
     "english": "English",
-    "englishShort": "EN",
     "openBoard": "Открыть доску: {name}",
     "icons": {
       "back": "Изогнутая стрелка назад",
@@ -185,7 +184,6 @@
   },
   "contact": {
     "portraitAlt": "Портрет Tairuly Nursat",
-    "name": "Tairuly Nursat",
     "initials": "TN",
     "links": [
       {
@@ -209,7 +207,6 @@
     ]
   },
   "loader": {
-    "title": "Хроники Tairuly Nursat",
     "progress": "Загрузка карты",
     "status": [
       "Пробуждаем лес…",

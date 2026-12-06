@@ -4,29 +4,29 @@
 
 ## Overview
 
-This project is a static, client-side MVC personal biography website presented as an interactive RPG-style map. Visitors explore verified academic background, public projects, and hobbies through road forks and themed locations. It uses semantic HTML5, CSS3, Vanilla JavaScript ES6+, external UTF-8 localization dictionaries, and static raster assets. It has no backend, database, authentication, or external runtime dependency.
+This project is a static, client-side MVC personal biography website presented as an interactive RPG-style map. Visitors explore verified academic background, public projects, and hobbies through road forks and themed locations. It uses semantic HTML5, CSS3, Vanilla JavaScript ES6+, external UTF-8 localization dictionaries, and local image and font assets. It has no backend, database, authentication, or external runtime dependency.
 
-## Author & Live Demo
+## Author & hosting
 
 - **Author:** Tairuly Nursat
 - **GitHub:** <https://github.com/ntairuly>
-- **Live InfinityFree HTTPS URL:** `https://<your-subdomain>.freedev.app`
+- **Live demo:** No verified InfinityFree URL is recorded.
 
 ## Key Interactive Features
 
-- The site opens immediately on overlapping, full-bleed cloud banks, with an owner portrait or TN monogram, title (no subtitle), Brain language switcher, and a compact painterly storm-cloud Start button. Only Starting Fork and toolbar artwork warm in the background. Start fades the welcome overlay as the banks sweep apart over 1.2 seconds, then reveals the toolbar. Back from the Starting Fork or Home closes the banks over 0.9 seconds before fading the welcome controls back in. Both sweeps remain visible with reduced motion.
+- The site opens immediately on overlapping, full-bleed cloud banks, with a centered owner portrait (WebP → PNG → TN monogram), title (no subtitle), Brain language switcher, and a compact painterly storm-cloud Start button. Only Starting Fork and toolbar artwork warm in the background. Start fades the welcome overlay as the banks sweep apart over 1.2 seconds, then reveals the toolbar. Back from the Starting Fork or Home closes the banks over 0.9 seconds before fading the welcome controls back in. Both sweeps remain visible with reduced motion.
 - Three forks share a responsive, cover-fit stage: tilted wooden signs at the Starting Fork, mechanical plaques in the Programmer fork, and magic plaques in the Hobby fork.
-- Five Programmer districts open with the board closed. Click or tap the gold-outlined machine or object itself (or use Tab, then Enter or Space) to read its board. The outline gently winks every three seconds at idle and holds a steady glow on hover or keyboard focus. There is no gem.
-- Four Hobby locations use the same direct SVG controls: the Tavern gaming table, Mage Tower spellbook, Pond water surface, and Arena boxing ring. All nine object outlines wink at idle even with reduced motion, stay bright on keyboard focus, and disappear while a board is open. There is no gem marker or hint caption. Escape closes the board and returns focus to its scene control.
-- A Base Loader without portrait or title shows three running characters, progress, and status for at least one second whenever it runs. It loads one target area at a time, decoding inner scenes and their board photos together before entering.
-- Fixed top-right brain icon for Kazakh (`kz`), Russian (`ru`), and English (`en`) switching without resetting route state.
+- Education, Courses, Skills, Projects and Career open with the board closed. Click or tap the outlined object, or focus it and press Enter or Space, to read its board.
+- The four Hobby signs lead to Games (Tavern table), Books (Mage Tower spellbook), Swimming (Pond water) and Boxing (Arena ring). All nine gold SVG object outlines pulse every three seconds at idle even with reduced motion, stay bright on keyboard focus, and disappear while a board is open. There is no gem marker or hint caption. Escape closes the board and returns focus to its scene control.
+- The Base Loader uses `bg-loading.webp` (PNG fallback) with three running characters from `runners-3.png`, progress, and status for at least one second whenever it runs. It loads one target area at a time, decoding inner scenes and their board photos together before entering.
+- Fixed top-right brain icon for Kazakh (`lang="kk"`, dictionary `kz.json`), Russian (`ru`), and English (`en`) switching without resetting route state.
 - Back closes the board before stepping back through the forks; Back from the Starting Fork and Home from anywhere return to the Start Screen; Home also closes the board or photo preview. Contact toggles the Contact/Privacy board.
-- RPG Quest Log boards use scannable micro-blocks, skill pills, text-only project cards, and photo strips with a lightbox. Escape closes the lightbox before the board. Image credits stay in a collapsed Contact & Privacy accordion beneath the statement on tracking, telemetry, and personal data.
+- RPG Quest Log boards use scannable micro-blocks, skill pills, text-only project cards, and 15 local WebP gallery visuals across eight boards with a lightbox. Escape closes the lightbox before the board. Image credits stay in a collapsed Contact & Privacy accordion beneath the statement on tracking, telemetry, and personal data.
 
 ## Project Structure
 
 ```text
-se-tsis01-rpg-portfolio/
+./
 ├── AGENTS.md
 ├── README.md
 ├── OWNER_BIO.md
@@ -128,9 +128,9 @@ se-tsis01-rpg-portfolio/
         └── wooden-pointer.png
 ```
 
-Location cards and the Contact/Privacy board render live HTML/CSS text over `assets/map/ui-board-display.png`; text is never baked into images. The portrait slot shows a monogram until the owner adds a photo.
+Location cards and the Contact/Privacy board render live HTML/CSS text over `assets/map/ui-board-display.png`; text is never baked into images.
 
-The Start Screen and Contact & Privacy share a 320 × 320 owner-supplied portrait. The site tries the local WebP, then PNG; TN appears if neither loads.
+Contact & Privacy uses the same portrait as the Start Screen.
 
 Original bitmaps remain at their historical paths. The model selects display variants and prefers WebP where mapped, with PNG fallbacks. `loc-machine-city.png` is retained but not used as a scene; all five Programmer districts use `loc-prog-*` artwork. The browser entry point versions both stylesheets and the application module with `?v=` cache-busting parameters.
 
@@ -154,36 +154,22 @@ The HTTP server is required because the Fetch API loads the external localizatio
 2. Upload the contents of this repository into the remote `htdocs` directory.
 3. Preserve the relative directory structure and filenames, including `translations/` and `assets/`.
 4. Do not upload or require backend code, databases, Node.js, package managers, or runtime services.
-5. Open the HTTPS subdomain and verify the cloud entrance, all three forks, all nine destinations, both board interaction styles, transitions, Back/Home controls, and language switching.
+5. Open the HTTPS subdomain and verify the cloud entrance, all three forks, all nine destinations, destination boards and photo previews, transitions, Back/Home controls, and language switching.
 6. Confirm the certificate is active and that the browser reports no mixed-content resources.
 
 ## Licenses & Attribution
 
-| Component / Asset | Version | Source | License | Purpose |
-|---|---:|---|---|---|
-| Inter variable (self-hosted subsets) | Fontsource 5.3.0 | Inter / Fontsource | SIL Open Font License 1.1 | Interface and card typographic hierarchy |
-| Legacy hotspot icon | 1 | OpenAI ImageGen, generated for this project | No separate third-party license supplied | Retained for compatibility; not requested at runtime |
-| `assets/ui/avatar-owner.webp`, `assets/ui/avatar-owner.png` | 1.0 | Author Photo / Portrait | All Rights Reserved | Start Screen and Contact & Privacy badges |
-| `assets/ui/btn-start-cloud.webp`, `assets/ui/btn-start-cloud.png` | 1.0 | OpenAI ImageGen, generated for this project | No separate third-party license supplied | Painterly storm-cloud Start button |
-| Biography & Descriptive Text | 1.0 | Created by Author | All Rights Reserved | Educational history, project logs, bio records |
-
-### Map artwork inventory
-
-Paths below are relative to the map artwork directory. Display encodings inherit their source artwork attribution.
-
-| Artwork | Files in `assets/map/` | Source / attribution |
-|---|---|---|
-| Full-bleed cloud banks | `cloud-left-display.png`, `cloud-left-display.webp`, `cloud-right-display.png`, `cloud-right-display.webp` | OpenAI ImageGen, generated for this project; no separate third-party license supplied |
-| Generated scenes | `bg-loading.png`, `bg-loading.webp`, `bg-programmer-fork.png`, `bg-programmer-fork.webp`, `loc-prog-career.png`, `loc-prog-career.webp`, `loc-prog-courses.png`, `loc-prog-courses.webp`, `loc-prog-education.png`, `loc-prog-education.webp`, `loc-prog-projects.png`, `loc-prog-projects.webp`, `loc-prog-skills.png`, `loc-prog-skills.webp`, `loc-tavern.png`, `loc-tavern.webp` | OpenAI ImageGen, generated for this project; no separate third-party license supplied |
-| Generated UI artwork | `frame-portrait.png`, `mech-pointer.png`, `runners-3.png` | OpenAI ImageGen, generated for this project; no separate third-party license supplied |
-| Legacy clouds and starting map | `bg-main-fork.png`, `cloud-left.png`, `cloud-right.png` | Existing project artwork; legacy attribution: Author / Custom Artwork MIT |
-| Existing Hobby fork and scenes | `bg-hobby-fork-display.png`, `bg-hobby-fork-display.webp`, `bg-hobby-fork.png`, `loc-arena-display.png`, `loc-arena.png`, `loc-mage-tower-display.png`, `loc-mage-tower.png`, `loc-pond-display.png`, `loc-pond-display.webp`, `loc-pond.png` | Existing project artwork; legacy attribution: Author / Custom Artwork MIT |
-| Retained Machine City scene | `loc-machine-city.png` | Existing project artwork; legacy attribution: Author / Custom Artwork MIT |
-| Existing pointers and boards | `magic-pointer-display.png`, `magic-pointer.png`, `ui-board-display.png`, `ui-board.png`, `wooden-pointer-display.png`, `wooden-pointer.png` | Existing project artwork; legacy attribution: Author / Custom Artwork MIT |
+| Component | Attribution and terms |
+|---|---|
+| Inter variable font (three local Fontsource 5.3.0 subsets) | The Inter Project Authors; [SIL Open Font License 1.1](./assets/fonts/OFL.txt). |
+| Owner portrait (both encodings) and biography | Tairuly Nursat; all rights reserved. |
+| Generated art: display cloud banks, loading and Programmer scenes, Tavern, portrait frame, mechanical plaque, runners, storm-cloud Start button and legacy hotspot | OpenAI ImageGen for this project; no separate third-party license supplied. Display encodings carry the source attribution. |
+| Original cloud banks, Starting Fork, Hobby fork and locations other than Tavern, retained Machine City, wooden and magic pointers, parchment board | Author / custom artwork; repository's historical attribution is MIT. |
+| Toolbar icons (Back, Home, Contact and Brain, including display copies) | Supplied project artwork; no distinct creator or license for these icons is documented. |
 
 ### Board image credits
 
-The local WebP files were cropped where needed, resized, or converted for the boards and retain the source permissions shown below. They load with their individual destination, not during startup. On-site credits are in the Contact & Privacy accordion.
+The local WebP files were cropped where needed, resized, or converted for the boards and retain the source licenses or public-domain designations shown below. They load with their individual destination, not during startup. On-site credits are in the Contact & Privacy accordion.
 
 | Local file | Section | Author and source | License | Source permission block |
 |---|---|---|---|---|
@@ -205,7 +191,7 @@ The local WebP files were cropped where needed, resized, or converted for the bo
 
 ## Privacy Statement
 
-This static website uses no tracking cookies, stores no telemetry, and performs no personal identity harvesting. Restricted personal data—phone numbers, home addresses, national IDs, passport scans, biometric identifiers, GPA/grades, official transcripts, banking records, and third-party images—is excluded.
+This static website uses no tracking cookies, stores no telemetry, and performs no personal identity harvesting. Restricted personal data—phone numbers, home addresses, national IDs, passport scans, biometric identifiers, GPA/grades, official transcripts, banking records, and private photos of others—is excluded.
 
 ## Source of Owner Facts
 

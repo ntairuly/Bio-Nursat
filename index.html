@@ -9,14 +9,14 @@
     body{margin:0;background:#11272b;color:#fff2cd}
     noscript{position:fixed;inset:70% 0 auto;z-index:var(--z-loader,100);text-align:center}
   </style>
-  <link rel="stylesheet" href="css/main.css?v=18">
-  <link rel="stylesheet" href="css/animations.css?v=18">
-  <script type="module" src="js/app.js?v=18"></script>
+  <link rel="stylesheet" href="css/main.css?v=19">
+  <link rel="stylesheet" href="css/animations.css?v=19">
+  <script type="module" src="js/app.js?v=19"></script>
 </head>
 <body class="is-welcome">
   <section id="start-screen" aria-labelledby="chronicle">
     <div class="portrait hero-portrait"><span data-text="contact.initials">TN</span></div>
-    <h1 id="chronicle" data-text="loader.title">The Chronicles of Tairuly Nursat</h1>
+    <h1 id="chronicle" data-text="ui.title">The Chronicles of Tairuly Nursat</h1>
     <button id="start-button" type="button" data-label="ui.start" aria-label="Start">
       <span data-text="ui.start">Start</span>
     </button>
@@ -32,21 +32,21 @@
     <span id="loading-line" aria-live="polite"></span>
   </section>
   <p id="loading-error" role="alert" hidden></p>
-  <header class="toolbar top-bar">
+  <header class="toolbar">
     <div class="toolbar-inner">
       <nav class="map-controls" data-label="ui.navigation" hidden>
         <button type="button" class="toolbar-icon" data-action="back" data-label="ui.back" aria-label="Back">
-          <img data-image="back" alt="" width="52" height="52">
+          <img data-image="back" alt="Curved back arrow" width="52" height="52">
         </button>
         <button type="button" class="toolbar-icon" data-action="home" data-label="ui.home" aria-label="Home">
-          <img data-image="home" alt="" width="52" height="52">
+          <img data-image="home" alt="Wooden house" width="52" height="52">
         </button>
         <button type="button" class="toolbar-icon" data-action="contact" data-label="ui.contact"
                 aria-label="Contact &amp; Privacy" aria-haspopup="dialog" aria-controls="notice-board">
-          <img data-image="contact" alt="" width="52" height="52">
+          <img data-image="contact" alt="Sealed scroll" width="52" height="52">
         </button>
       </nav>
-      <div id="toolbar-language"><div class="language">
+      <div class="language">
         <button type="button" class="toolbar-icon" id="language-toggle" data-label="ui.language" aria-label="Language"
                 aria-expanded="false" aria-controls="language-panel">
           <img data-image="language" src="assets/icons/brain-display.png" alt="Brain icon" width="52" height="52">
@@ -57,12 +57,12 @@
           <button type="button" disabled lang="en" data-locale="en" data-text="ui.english" data-label="ui.english" aria-pressed="true"></button>
         </div>
       </div>
-    </div></div>
+    </div>
   </header>
 
   <main id="map-stage" class="map-stage" hidden tabindex="-1">
     <div class="stage">
-      <nav id="stage-paths" class="stage-paths" data-label="ui.paths"></nav>
+      <nav id="stage-paths" data-label="ui.paths"></nav>
     </div>
   </main>
 

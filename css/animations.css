@@ -41,8 +41,6 @@
 .startup-clouds.is-closing { --cloud-duration: .9s; }
 .startup-clouds.is-moving .startup-cloud { will-change: transform; }
 
-.runner-fallback { display: none; }
-
 .runner-fallback {
   position: relative;
   display: flex;

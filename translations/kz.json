@@ -17,7 +17,6 @@
     "kazakh": "Қазақша",
     "russian": "Русский",
     "english": "English",
-    "englishShort": "EN",
     "openBoard": "«{name}» тақтасын ашу",
     "icons": {
       "back": "Кері бағытталған иілген жебе",
@@ -185,7 +184,6 @@
   },
   "contact": {
     "portraitAlt": "Tairuly Nursat портреті",
-    "name": "Tairuly Nursat",
     "initials": "TN",
     "links": [
       {
@@ -209,7 +207,6 @@
     ]
   },
   "loader": {
-    "title": "Tairuly Nursat шежіресі",
     "progress": "Картаның жүктелуі",
     "status": [
       "Орман оянып келеді…",

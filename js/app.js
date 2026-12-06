@@ -1,5 +1,5 @@
 import { assets, stages, locations, pointers, areaImages, ownerPhoto, webp, plates, plateSize, boardGalleries, cloudBanks } from './data/locations.js?v=18';
-import { fetchDictionary, translator, locales } from './i18n.js?v=18';
+import { fetchDictionary, translator, locales } from './i18n.js?v=19';
 import { createRouter } from './router.js?v=18';
 
 const toolbar = document.querySelector('.toolbar');
@@ -23,6 +23,7 @@ function element(tag, copy) {
 function link(label, href) {
   const anchor = element('a', label);
   anchor.href = href;
+  anchor.rel = 'noopener noreferrer';
   anchor.setAttribute('aria-label', label);
   connectHighlight(anchor);
   return anchor;
@@ -132,7 +133,7 @@ function openPreview(photo, trigger, t) {
   });
   dialog.append(close, image);
   document.body.append(dialog);
-  activePreview = { dialog, trigger };
+  activePreview = { dialog, trigger, photo };
   board.inert = true;
   dialog.show();
   close.focus();
@@ -145,6 +146,7 @@ function boardGallery(photos, t) {
   strip.className = 'gallery-strip';
   for (const photo of photos) {
     const thumbnail = element('button');
+    thumbnail.dataset.photo = photo.id;
     thumbnail.type = 'button';
     const image = boardImage(photo, t, true);
     thumbnail.setAttribute('aria-label', t('ui.gallery.preview').replace('{image}', () => image.alt));
@@ -256,7 +258,6 @@ const clouds = document.querySelector('.startup-clouds');
 const progress = loader.querySelector('[role=progressbar]');
 const decoded = new Map();
 const imageWidths = new Map();
-const decodedWebp = new Set();
 const development = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 let locale = 'en';
 let t = translator(locale);
@@ -265,16 +266,13 @@ let loadingLine = 0;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function addPhoto(slot) {
-  if (!ownerPhoto) return;
   const photo = element('img');
   photo.alt = t('contact.portraitAlt', 'Portrait of Tairuly Nursat');
   photo.width = photo.height = 320;
   photo.dataset.ownerPortrait = '';
   photo.addEventListener('error', () => {
-    if (ownerPhoto.endsWith('.webp')) {
-      photo.addEventListener('error', () => photo.remove(), { once: true });
-      photo.src = ownerPhoto.replace(/\.webp$/, '.png');
-    } else photo.remove();
+    photo.addEventListener('error', () => photo.remove(), { once: true });
+    photo.src = ownerPhoto.replace(/\.webp$/, '.png');
   }, { once: true });
   slot.append(photo);
   photo.src = ownerPhoto;
@@ -375,9 +373,9 @@ function showOutlines(fork) {
 }
 
 // A target can be activated by its real button or by its optional scenery shape.
-function connectHighlight(control, activate, id, outline) {
+function connectHighlight(control, activate, outline) {
   const shape = outlineLayer && outline ? document.createElementNS(svgNamespace, 'path') : null;
-  const signal = id ? outlineBindings.signal : undefined;
+  const signal = outline ? outlineBindings.signal : undefined;
 
   if (shape) {
     shape.setAttribute('d', outline);
@@ -385,7 +383,6 @@ function connectHighlight(control, activate, id, outline) {
     shape.setAttribute('aria-hidden', 'true');
     shape.setAttribute('focusable', 'false');
     shape.setAttribute('vector-effect', 'non-scaling-stroke');
-    shape.dataset.location = id;
     outlineLayer.append(shape);
 
     const mouseOnly = event => event.pointerType !== 'touch' && matchMedia('(hover: hover)').matches;
@@ -462,7 +459,7 @@ function showPaths(fork) {
     button.type = 'button';
     button.className = 'signpost signpost--' + fork.kind;
     button.classList.toggle('sign-left', !!point.left);
-    button.dataset.location = button.dataset.route = id;
+    button.dataset.route = id;
     const size = plates[fork.kind] ? plateSize : fork;
     const props = {width:size.width,'mobile-width':size.portraitWidth,'pointer-x':point.at[0],
       'pointer-y':point.at[1],'mobile-x':point.mobile[0],'mobile-y':point.mobile[1]};
@@ -493,9 +490,8 @@ function showPaths(fork) {
     art.append(img,label);
     button.append(art);
     paths.append(button);
-    connectHighlight(button, () => router.navigateTo(id), id, point.outline);
+    connectHighlight(button, () => router.navigateTo(id), point.outline);
   }
-  translatePaths();
 }
 function localizeScene() {
   const {route} = router.current();
@@ -505,10 +501,6 @@ function localizeScene() {
     return;
   }
   translatePaths();
-  for (const shape of outlineLayer?.children || []) {
-    const control = paths.querySelector('[data-route="' + shape.dataset.location + '"]');
-    shape.setAttribute('aria-label', control.getAttribute('aria-label'));
-  }
 }
 function sweepClouds(open) {
   const banks = new Set(clouds.querySelectorAll('.startup-cloud'));
@@ -567,8 +559,7 @@ function render(state, previous) {
     const fork = stages[route];
     const scene = fork || locations[route];
     const src = decoded.get(scene.scene);
-    const bitmap = src && bitmapImage(scene.scene);
-    stage.style.setProperty('--scene-art', bitmap || 'linear-gradient(140deg,#293f45,#172a35 50%,#8a603a)');
+    stage.style.setProperty('--scene-art', src ? 'url("' + src + '")' : 'linear-gradient(140deg,#293f45,#172a35 50%,#8a603a)');
     const width = imageWidths.get(scene.scene);
     stage.style.setProperty('--scene-width', width ? width + 'px' : 'none');
     stage.dataset.route = route;
@@ -614,7 +605,6 @@ function localizeView() {
   document.title = t('ui.title', document.title);
   localize(document,t);
   for (const img of toolbar.querySelectorAll('[data-image]')) img.alt = t('ui.icons.'+img.dataset.image);
-  language.querySelector('img').alt = t('ui.icons.language');
   for (const option of languageOptions) option.setAttribute('aria-pressed',String(option.dataset.locale === locale));
   if (!loader.hidden) localizeLoadingStatus();
   if (!loadingError.hidden) showLoadingError();
@@ -624,7 +614,11 @@ function localizeView() {
   const {board:page} = router.current();
   if (page) {
     const scroll = paper.scrollTop;
+    const photo = activePreview?.photo;
+    const creditsOpen = boardContent.querySelector('details')?.open;
     renderBoard(page,t);
+    if (creditsOpen) boardContent.querySelector('details').open = true;
+    if (photo) openPreview(photo, boardContent.querySelector('[data-photo="' + photo.id + '"]'), t);
     paper.scrollTop = scroll;
   }
 }
@@ -650,6 +644,23 @@ connectHighlight(contact, async () => {
 });
 startButton.addEventListener('click', () => router.navigateTo('start'));
 document.addEventListener('keydown',event => {
+  if (event.key === ' ' && event.target.closest('a[href]')) {
+    event.preventDefault();
+    if (!event.repeat) event.target.closest('a[href]').click();
+    return;
+  }
+  if (event.key === 'Tab' && board.open) {
+    // Keep navigation and language controls available alongside the active dialog.
+    const dialog = activePreview?.dialog || board;
+    const controls = [...document.querySelectorAll('button:not(:disabled), a[href], summary, [tabindex="0"]')]
+      .filter(node => (toolbar.contains(node) || dialog.contains(node)) && node.checkVisibility() && !node.closest('[inert]'));
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey && document.activeElement === first || !event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
   if (event.key === 'Escape' && activePreview) {
     event.preventDefault();
     closePreview();
@@ -662,15 +673,6 @@ document.addEventListener('keydown',event => {
     router.goBack();
   }
 });
-
-function bitmapImage(path) {
-  const url = 'url("' + decoded.get(path) + '")';
-  if (!decodedWebp.has(path) || !CSS.supports('background-image', 'image-set(url("x") type("image/webp"))')) {
-    return url;
-  }
-  const fallback = new URL(path, document.baseURI);
-  return 'image-set(' + url + ' type("image/webp"), url("' + fallback + '") type("image/png"))';
-}
 
 if (development) {
   const inspectBitmaps = () => {
@@ -722,7 +724,6 @@ async function decodeImage(url) {
   const preferred = webp.get(url);
   try {
     image = await decode(preferred || url);
-    if (preferred) decodedWebp.add(url);
   } catch (error) {
     if (!preferred || signal.aborted) throw error;
     image = await decode(url);
@@ -731,7 +732,9 @@ async function decodeImage(url) {
   imageWidths.set(url, image.naturalWidth);
   for (const [key, path] of Object.entries(assets)) {
     if (path !== url) continue;
-    document.body.style.setProperty('--' + key, bitmapImage(url));
+    if (['board', 'loading', 'runners'].includes(key)) {
+      document.body.style.setProperty('--' + key, 'url("' + image.src + '")');
+    }
     for (const node of document.querySelectorAll('[data-image="' + key + '"]')) node.src = image.src;
     if (key === 'runners') document.body.classList.add('has-runners');
   }
