@@ -4,74 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive RPG-Map Personal Bio Website</title>
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <script type="module" src="js/app.js"></script>
+  <link rel="icon" href="data:,">
+  <style>
+    body{margin:0;background:#11272b;color:#fff2cd}
+    noscript{position:fixed;inset:70% 0 auto;z-index:var(--z-loader,100);text-align:center}
+  </style>
+  <link rel="stylesheet" href="css/main.css?v=18">
+  <link rel="stylesheet" href="css/animations.css?v=18">
+  <script type="module" src="js/app.js?v=18"></script>
 </head>
-<body>
-  <header class="toolbar" hidden>
+<body class="is-welcome">
+  <section id="start-screen" aria-labelledby="chronicle">
+    <div class="portrait hero-portrait"><span data-text="contact.initials">TN</span></div>
+    <h1 id="chronicle" data-text="loader.title">The Chronicles of Tairuly Nursat</h1>
+    <button id="start-button" type="button" data-label="ui.start" aria-label="Start">
+      <span data-text="ui.start">Start</span>
+    </button>
+  </section>
+  <section id="loader" aria-label="Loading" data-label="loader.progress" hidden>
+    <div class="road" role="progressbar" aria-label="Loading" data-label="loader.progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="caravan" aria-hidden="true">
+        <span class="sprite"></span>
+        <div class="runner-fallback"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+    <output id="percent">0%</output>
+    <span id="loading-line" aria-live="polite"></span>
+  </section>
+  <p id="loading-error" role="alert" hidden></p>
+  <header class="toolbar top-bar">
     <div class="toolbar-inner">
-      <nav class="map-controls" data-label="ui.navigation">
+      <nav class="map-controls" data-label="ui.navigation" hidden>
         <button type="button" class="toolbar-icon" data-action="back" data-label="ui.back" aria-label="Back">
-          <img src="assets/icons/back.png" alt="" width="52" height="52">
+          <img data-image="back" alt="" width="52" height="52">
         </button>
         <button type="button" class="toolbar-icon" data-action="home" data-label="ui.home" aria-label="Home">
-          <img src="assets/icons/home.png" alt="" width="52" height="52">
+          <img data-image="home" alt="" width="52" height="52">
         </button>
         <button type="button" class="toolbar-icon" data-action="contact" data-label="ui.contact"
                 aria-label="Contact &amp; Privacy" aria-haspopup="dialog" aria-controls="notice-board">
-          <img src="assets/icons/contact.png" alt="" width="52" height="52">
+          <img data-image="contact" alt="" width="52" height="52">
         </button>
       </nav>
-      <div class="language">
+      <div id="toolbar-language"><div class="language">
         <button type="button" class="toolbar-icon" id="language-toggle" data-label="ui.language" aria-label="Language"
                 aria-expanded="false" aria-controls="language-panel">
-          <img src="assets/icons/brain.png" alt="" width="52" height="52">
+          <img data-image="language" src="assets/icons/brain-display.png" alt="Brain icon" width="52" height="52">
         </button>
         <div id="language-panel" class="language-panel" hidden>
-          <p data-text="ui.languageNote"></p>
-          <button type="button" id="language-english" data-label="ui.english" data-text="ui.english"></button>
+          <button type="button" disabled lang="kk" data-locale="kz" data-text="ui.kazakh" data-label="ui.kazakh" aria-pressed="false"></button>
+          <button type="button" disabled lang="ru" data-locale="ru" data-text="ui.russian" data-label="ui.russian" aria-pressed="false"></button>
+          <button type="button" disabled lang="en" data-locale="en" data-text="ui.english" data-label="ui.english" aria-pressed="true"></button>
         </div>
       </div>
-    </div>
+    </div></div>
   </header>
 
   <main id="map-stage" class="map-stage" hidden tabindex="-1">
-    <div class="stage-content">
+    <div class="stage">
       <nav id="stage-paths" class="stage-paths" data-label="ui.paths"></nav>
     </div>
   </main>
-  <p id="startup-status" role="status">Loading the map…</p>
+
   <noscript><p>Enable JavaScript to explore the map.</p></noscript>
 
-  <dialog id="notice-board" class="notice-board" aria-labelledby="board-title">
+  <div id="board-backdrop" hidden aria-hidden="true"></div>
+  <dialog id="notice-board" class="notice-board" role="dialog" aria-labelledby="board-title">
     <div class="board-paper" tabindex="0" role="region" aria-labelledby="board-title">
       <h2 id="board-title" tabindex="-1"></h2>
       <div id="board-content"></div>
     </div>
   </dialog>
 
-  <div class="startup-clouds" aria-hidden="true">
-    <div class="startup-cloud startup-cloud-left"></div>
-    <div class="startup-cloud startup-cloud-right"></div>
+  <div class="startup-clouds" aria-hidden="true" inert>
+    <div class="startup-cloud cloud-left"></div>
+    <div class="startup-cloud cloud-right"></div>
   </div>
-  <div id="route-transition" class="route-transition" aria-hidden="true" hidden>
-    <div class="runner-pack">
-      <img src="assets/map/runners-3.png" alt="" hidden onload="this.hidden = false">
-      <div class="runner-fallback">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-  </div>
-
-  <template id="owner-portrait">
-    <div class="portrait">
-      <span aria-hidden="true" data-text="contact.initials">TN</span>
-      <img src="assets/map/avatar-owner.png" alt="Tairuly Nursat"
-           width="96" height="96" onerror="this.hidden = true">
-    </div>
-  </template>
 </body>
 </html>

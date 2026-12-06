@@ -1,74 +1,47 @@
-.startup-clouds,
-.route-transition {
+.startup-clouds {
   position: fixed;
   inset: 0;
+  z-index: var(--z-clouds);
   overflow: hidden;
-}
-
-.startup-clouds {
-  z-index: 3;
   pointer-events: none;
 }
-
 .startup-cloud {
   position: absolute;
   inset-block: 0;
-  width: 52%;
-  background-image:
-    var(--cloud-art),
-    radial-gradient(ellipse at 28% 35%, #fff 0%, transparent 56%),
-    radial-gradient(ellipse at 68% 65%, #fff 0%, transparent 64%);
-  background-color: #d9e5ed;
-  background-position: center;
-  background-size: cover;
-  animation: part-cloud 1.4s ease-in-out both;
+  width: 68%;
+  height: 100%;
+  background: linear-gradient(to var(--cloud-inner), #f6ecdf 74%, transparent 99%);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--cloud-duration, 1.2s) cubic-bezier(.22, 1, .36, 1);
 }
-
-.startup-cloud-left {
-  left: 0;
-  --cloud-art: url("../assets/map/cloud-left.png");
-  --cloud-exit: -110%;
-}
-
-.startup-cloud-right {
-  right: 0;
-  --cloud-art: url("../assets/map/cloud-right.png");
-  --cloud-exit: 110%;
-}
-
-@keyframes part-cloud {
-  to {
-    transform: translateX(var(--cloud-exit));
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-.route-transition {
-  --route-duration: 1.5s;
-  z-index: 4;
-  display: grid;
-  align-items: center;
-  justify-items: start;
-  background: radial-gradient(ellipse at center, #3d4c3a, #20281f 75%);
-  animation: cover-map var(--route-duration) linear both;
-}
-
-.runner-pack {
-  display: grid;
-  place-items: center;
-  width: min(15rem, 55vw);
-  animation: cross-map var(--route-duration) linear both;
-}
-
-.runner-pack img {
+.startup-cloud img {
   display: block;
   width: 100%;
-  max-height: 35vh;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+}
+@media (aspect-ratio < 1) {
+  /* Retain the full alpha edge instead of cropping the bank on narrow screens. */
+  .startup-cloud img { object-fit: fill; }
+}
+.cloud-left {
+  left: 0;
+  --cloud-inner: right;
+  --cloud-exit: -105%;
+}
+.cloud-right {
+  right: 0;
+  --cloud-inner: left;
+  --cloud-exit: 105%;
+}
+.startup-clouds.is-open .startup-cloud {
+  transform: translate3d(var(--cloud-exit), 0, 0);
 }
 
-.runner-pack img:not([hidden]) + .runner-fallback { display: none; }
+.startup-clouds.is-closing { --cloud-duration: .9s; }
+.startup-clouds.is-moving .startup-cloud { will-change: transform; }
+
+.runner-fallback { display: none; }
 
 .runner-fallback {
   position: relative;
@@ -119,17 +92,13 @@
 .runner-fallback span:nth-child(2) { transform: translateY(-.25rem); }
 .runner-fallback span:nth-child(3) { transform: translateY(.15rem); }
 
-@keyframes cover-map {
-  0% { opacity: 0; }
-  12%, 100% { opacity: 1; }
-}
-
-@keyframes cross-map {
-  from { transform: translateX(-125%); }
-  to { transform: translateX(100vw); }
-}
-
+.sprite::after {content:"";position:absolute;left:4%;bottom:8%;width:15px;height:4px;border-radius:50%;background:#dbc99b;filter:blur(2px);animation:dust .45s ease-out infinite}
+@keyframes dust {to{translate:-14px -4px;opacity:0}}
 @media (prefers-reduced-motion: reduce) {
-  .startup-clouds,
-  .route-transition { display: none; }
+  .sprite::after { display: none; }
+  /* The cloud sweep and its UI handoff remain visible with reduced motion. */
+  .startup-clouds .startup-cloud {
+    transition: transform var(--cloud-duration, 1.2s) cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  #start-screen { transition: opacity .3s ease-out !important; }
 }

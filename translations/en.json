@@ -1,16 +1,53 @@
 {
   "ui": {
-    "title": "Interactive RPG-Map Personal Bio Website",
+    "title": "The Chronicles of Tairuly Nursat",
     "navigation": "Map controls",
     "paths": "Available paths",
     "back": "Back",
     "home": "Home",
     "contact": "Contact & Privacy",
-    "close": "Back to map",
+    "close": "Close",
     "language": "Language: English",
-    "languageNote": "English is the only language available in this milestone.",
+    "openPath": "Open {label}",
+    "pointerAlt": {
+      "wood": "Wooden arrow signpost",
+      "magic": "Glowing stone and crystal signpost",
+      "mech": "Brass and steel district sign"
+    },
+    "kazakh": "Қазақша",
+    "russian": "Русский",
     "english": "English",
-    "englishShort": "EN"
+    "englishShort": "EN",
+    "openBoard": "Open the board: {name}",
+    "icons": {
+      "back": "Curved back arrow",
+      "home": "Wooden house",
+      "contact": "Sealed scroll",
+      "language": "Brain medallion"
+    },
+    "gallery": {
+      "credits": "Image Credits & Licenses",
+      "preview": "Enlarge: {image}",
+      "prepared": "Cropped where needed, resized, or converted for this board",
+      "alt": {
+        "chess": "Staunton chess pieces on a chessboard",
+        "dice": "A set of polyhedral tabletop dice",
+        "old-books": "A stack of worn old books",
+        "open-books": "Open books stacked together",
+        "pool-lanes": "Competition pool lanes seen from a starting block",
+        "front-crawl": "Swimmer practicing front crawl",
+        "boxing-gloves": "A pair of boxing gloves",
+        "boxing-ring": "Boxing training ring",
+        "binary-tree": "Binary search tree diagram with numbered nodes",
+        "single-board-computer": "A single-board computer with its ports visible",
+        "coding": "Hands typing code at a laptop",
+        "keyboard": "A computer keyboard for a workstation",
+        "data-centre": "Computer servers mounted in a rack",
+        "server-racks": "Server equipment and cabling in racks",
+        "education-kbtu": "Main building of the Kazakh-British Technical University in Almaty"
+      }
+    },
+    "start": "Start"
   },
   "routes": {
     "start": {
@@ -21,70 +58,18 @@
       "title": "Hobby Crossroads"
     },
     "machine": {
-      "title": "Programmer",
-      "sections": [
-        {
-          "heading": "Education",
-          "items": [
-            "KBTU (Kazakh-British Technical University)",
-            "3rd Year, 6B06102 Computer Systems and Software (CSS)",
-            "Previous high school: Gymnasium No. 79"
-          ]
-        },
-        {
-          "heading": "Completed courses",
-          "items": [
-            "Object-Oriented Programming and Design",
-            "Web Development",
-            "Operating Systems and System Programming",
-            "Algorithms and Data Structures"
-          ]
-        },
-        {
-          "heading": "Tech stack",
-          "text": "C, C++, Python, Java, HTML, CSS, Markdown, Vibe Coding, AI-Assisted Development"
-        },
-        {
-          "heading": "Projects",
-          "items": [
-            {
-              "label": "FormatLab",
-              "href": "https://github.com/ntairuly/FormatLab",
-              "text": "A web application built for writers and screenwriters to structure story plots, manage character profiles with reference photos, track multi-book progress on interactive maps, and annotate chapters. (Vibe-coded web app)"
-            },
-            {
-              "label": "Lost-and-Found",
-              "href": "https://github.com/r415uk3/lost-and-found",
-              "text": "A collaborative, AI-assisted university web application that allows students to post lost items, submit ownership claims, and securely return misplaced belongings. (Web app)"
-            },
-            {
-              "label": "University System",
-              "href": "https://github.com/ntairuly/OOP-project",
-              "text": "A console-based Java university management system built without AI assistance, supporting user authentication, student rankings, point tracking, and attestation workflows. (Console application)"
-            },
-            {
-              "label": "ChurnGuard",
-              "href": "https://github.com/ntairuly/FinalProject_by_59ChurnGuard",
-              "text": "A machine learning project that analyzes customer datasets and predicts customer churn using Logistic Regression, Decision Trees, KNN, and related classification models. (ML analysis)"
-            }
-          ]
-        },
-        {
-          "heading": "Career plans",
-          "text": "Gain practical engineering experience across multiple domains to build a versatile skillset, focusing next semester on Machine Learning Engineering (Data Engineering, Cloud ML, and MLOps), with the long-term goal of pursuing graduate studies at a C9 League university in China (such as Shanghai Jiao Tong University)."
-        }
-      ]
+      "title": "Programmer"
     },
     "tavern": {
       "title": "Games",
       "sections": [
         {
           "heading": "Favorite games and genres",
-          "text": "Total War: Warhammer III, Civilization VI, Minecraft (Fantasy & Grand Strategy)"
+          "text": "Fantasy and grand strategy are the favorite genres.\n\nFavorites: Total War: Warhammer III, Civilization VI, and Minecraft."
         },
         {
           "heading": "Gaming achievements",
-          "text": "Over 2,000 hours logged across various video games, including 1,500+ hours in strategy titles."
+          "text": "Over 2,000 hours across video games.\n\n1,500+ hours in strategy titles alone."
         }
       ]
     },
@@ -100,7 +85,7 @@
         },
         {
           "heading": "Currently reading",
-          "text": "The Skeleton Soldier Failed to Defend the Dungeon by Sosori — A dark fantasy story about a skeleton trapped in an infinite time loop, repeatedly dying and growing stronger to protect his master and eventually everyone around him."
+          "text": "Currently reading The Skeleton Soldier Failed to Defend the Dungeon by Sosori.\n\nIn this dark fantasy story, a skeleton is trapped in an endless time loop.\n\nWith each death, he grows stronger to protect his master and eventually everyone around him."
         }
       ]
     },
@@ -109,7 +94,7 @@
       "sections": [
         {
           "heading": "Swimming experience",
-          "text": "3 years of swimming experience across all four competitive strokes—front crawl, backstroke, breaststroke, and butterfly (split benchmarks: 40 / 60 / 50 / 60). Still enjoys swimming, though current university studies leave less time for regular training than in previous years."
+          "text": "Three years of swimming across all four competitive strokes.\n\n◆ Strokes: front crawl · backstroke · breaststroke · butterfly\n\n◆ Split benchmarks: 40 / 60 / 50 / 60\n\nStill enjoys swimming; university studies leave less time for regular training."
         }
       ]
     },
@@ -118,24 +103,119 @@
       "sections": [
         {
           "heading": "Boxing experience",
-          "text": "5 years of boxing training with an out-boxer fighting style. Currently taking a break from active training while retaining solid fundamentals; practiced strictly for self-defense and personal discipline rather than competitive tournaments."
+          "text": "Five years of boxing training in the out-boxer style.\n\nTrained strictly for self-defense and personal discipline, not tournaments.\n\nCurrently on a break from active training; retains solid fundamentals."
+        }
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "sections": [
+        {
+          "heading": "Academic background",
+          "items": [
+            "KBTU (Kazakh-British Technical University)",
+            "3rd Year, 6B06102 Computer Systems and Software (CSS)",
+            "Previous high school: Gymnasium No. 79"
+          ]
+        }
+      ]
+    },
+    "courses": {
+      "title": "Courses",
+      "sections": [
+        {
+          "heading": "Completed courses",
+          "items": [
+            "Object-Oriented Programming and Design",
+            "Web Development",
+            "Operating Systems and System Programming",
+            "Algorithms and Data Structures"
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills",
+      "sections": [
+        {
+          "heading": "Tech stack",
+          "text": "C, C++, Python, Java, HTML, CSS, Markdown, Vibe Coding, AI-Assisted Development"
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects",
+      "sections": [
+        {
+          "heading": "Project portfolio",
+          "items": [
+            {
+              "label": "FormatLab",
+              "href": "https://github.com/ntairuly/FormatLab",
+              "text": "A web app for writers and screenwriters to structure story plots and manage character profiles with reference photos. It also lets them track progress across multiple books on interactive maps and annotate chapters. (Vibe-coded web app)"
+            },
+            {
+              "label": "Lost-and-Found",
+              "href": "https://github.com/r415uk3/lost-and-found",
+              "text": "A collaborative university web app developed with AI assistance. Students can report lost items, submit ownership claims, and return misplaced belongings safely. (Web app)"
+            },
+            {
+              "label": "University System",
+              "href": "https://github.com/ntairuly/OOP-project",
+              "text": "A Java console system for university management, built without AI assistance. It supports user authentication, student rankings, point tracking, and attestation workflows. (Console application)"
+            },
+            {
+              "label": "ChurnGuard",
+              "href": "https://github.com/ntairuly/FinalProject_by_59ChurnGuard",
+              "text": "A machine learning project that analyzes customer datasets to predict churn. It uses Logistic Regression, Decision Trees, KNN, and related classification models. (ML analysis)"
+            }
+          ]
+        }
+      ]
+    },
+    "career": {
+      "title": "Career",
+      "sections": [
+        {
+          "heading": "Career plans",
+          "text": "The goal is to build versatile skills through hands-on engineering across several domains.\n\nNext semester: Machine Learning Engineering, including Data Engineering, Cloud ML, and MLOps.\n\nLong term: graduate study at a C9 League university in China, such as Shanghai Jiao Tong University."
         }
       ]
     }
   },
   "contact": {
+    "portraitAlt": "Portrait of Tairuly Nursat",
     "name": "Tairuly Nursat",
     "initials": "TN",
     "links": [
-      { "label": "GitHub: ntairuly", "href": "https://github.com/ntairuly" },
-      { "label": "Email: ntairuly@gmail.com", "href": "mailto:ntairuly@gmail.com" },
-      { "label": "Instagram: @nursattairuly", "href": "https://www.instagram.com/nursattairuly/" }
+      {
+        "label": "GitHub: ntairuly",
+        "href": "https://github.com/ntairuly"
+      },
+      {
+        "label": "Email: ntairuly@gmail.com",
+        "href": "mailto:ntairuly@gmail.com"
+      },
+      {
+        "label": "Instagram: @nursattairuly",
+        "href": "https://www.instagram.com/nursattairuly/"
+      }
     ],
     "sections": [
       {
         "heading": "Privacy Statement",
-        "text": "This site does not set cookies, collect personal data, store telemetry, or track visitors."
+        "text": "This site does not set cookies or track visitors. It does not store telemetry or collect personal data."
       }
     ]
+  },
+  "loader": {
+    "title": "The Chronicles of Tairuly Nursat",
+    "progress": "Map loading progress",
+    "status": [
+      "Waking the forest…",
+      "Lighting the forge…",
+      "Unrolling the map…"
+    ],
+    "error": "Could not load this area. Try again."
   }
 }
